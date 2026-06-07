@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use warp_core::features::FeatureFlag;
+use warp_core::i18n::localize;
 use warp_core::send_telemetry_from_ctx;
 use warpui::{AppContext, Entity, EntityId, ModelContext, SingletonEntity, ViewHandle, WindowId};
 
@@ -162,7 +163,7 @@ impl AgentNotificationsModel {
                         .unwrap_or_else(|| format!("{} completed", agent.display_name()));
                     let message = match agent {
                         CLIAgent::Codex => "Notification from Codex",
-                        _ => "Task completed.",
+                        _ => &localize("task_completed"),
                     };
                     let metadata = TerminalViewMetadata::lookup(*terminal_view_id, ctx);
                     self.add_notification(
@@ -189,7 +190,7 @@ impl AgentNotificationsModel {
                         title,
                         message
                             .clone()
-                            .unwrap_or_else(|| "Waiting for input.".to_owned()),
+                            .unwrap_or_else(|| localize("waiting_for_input")),
                         NotificationCategory::Request,
                         NotificationSourceAgent::CLI {
                             agent: *agent,
@@ -334,7 +335,7 @@ impl AgentNotificationsModel {
                 let artifacts = self.flush_pending_artifacts(conversation_id);
                 self.add_notification(
                     title,
-                    "Task completed.".to_owned(),
+                    localize("task_completed"),
                     NotificationCategory::Complete,
                     oz_agent,
                     origin,
@@ -348,7 +349,7 @@ impl AgentNotificationsModel {
                 let artifacts = self.flush_pending_artifacts(conversation_id);
                 self.add_notification(
                     title,
-                    "Task was cancelled.".to_owned(),
+                    localize("task_cancelled"),
                     NotificationCategory::Complete,
                     oz_agent,
                     origin,
@@ -375,7 +376,7 @@ impl AgentNotificationsModel {
                 let artifacts = self.flush_pending_artifacts(conversation_id);
                 self.add_notification(
                     title,
-                    "Something went wrong.".to_owned(),
+                    localize("something_went_wrong"),
                     NotificationCategory::Error,
                     oz_agent,
                     origin,

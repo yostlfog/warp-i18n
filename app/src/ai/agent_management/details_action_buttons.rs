@@ -1,5 +1,6 @@
 //! Action buttons row for conversation details panel.
 
+use warp_core::i18n::localize;
 use warp_core::ui::theme::AnsiColorIdentifier;
 use warpui::elements::{ChildView, CrossAxisAlignment, Empty, Flex, ParentElement};
 use warpui::{AppContext, Element, Entity, TypedActionView, View, ViewContext, ViewHandle};
@@ -114,7 +115,7 @@ impl ConversationActionButtonsRow {
         let open_button = ctx.add_typed_action_view(|_| {
             Self::make_action_button(
                 Icon::LinkExternal,
-                "Open conversation",
+                &localize("open_conversation"),
                 None,
                 AgentDetailsAction::Open,
             )
@@ -123,7 +124,7 @@ impl ConversationActionButtonsRow {
         let cancel_task_button = ctx.add_typed_action_view(|_| {
             Self::make_action_button(
                 Icon::StopFilled,
-                "Cancel task",
+                &localize("cancel_task"),
                 Some(AnsiColorIdentifier::Red),
                 AgentDetailsAction::CancelTask,
             )
@@ -132,7 +133,7 @@ impl ConversationActionButtonsRow {
         let fork_conversation_button = ctx.add_typed_action_view(|_| {
             Self::make_action_button(
                 Icon::ArrowSplit,
-                "Fork conversation",
+                &localize("fork_conversation"),
                 None,
                 AgentDetailsAction::ForkConversation,
             )
@@ -141,7 +142,7 @@ impl ConversationActionButtonsRow {
         let view_details_button = ctx.add_typed_action_view(|_| {
             Self::make_action_button(
                 Icon::Info,
-                "View details",
+                &localize("view_details"),
                 None,
                 AgentDetailsAction::ViewDetails,
             )
@@ -150,7 +151,7 @@ impl ConversationActionButtonsRow {
         let copy_link_button = ctx.add_typed_action_view(|_| {
             Self::make_action_button(
                 Icon::Link,
-                "Copy link to run",
+                &localize("copy_link_to_run"),
                 None,
                 AgentDetailsAction::CopyLink,
             )

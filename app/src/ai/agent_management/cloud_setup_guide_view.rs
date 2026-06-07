@@ -5,6 +5,7 @@ use string_offset::CharCounter;
 use warp_completer::signatures::CommandRegistry;
 use warp_completer::util::parse_current_commands_and_tokens;
 use warp_completer::ParsedTokensSnapshot;
+use warp_core::i18n::localize;
 use warp_core::report_error;
 use warp_core::ui::theme::{AnsiColorIdentifier, AnsiColors};
 use warpui::clipboard::ClipboardContent;
@@ -146,7 +147,7 @@ impl CloudSetupGuideView {
         let mut header_container = Flex::column().with_spacing(8.);
 
         let title = Text::new(
-            "Getting started with Oz cloud agents",
+            &localize("getting_started_oz"),
             appearance.ui_font_family(),
             title_font_size,
         )
@@ -156,7 +157,7 @@ impl CloudSetupGuideView {
         header_container.add_child(title);
 
         let subtitle = Text::new(
-            "Start Oz cloud agents directly in Warp from an integration (Linear, Slack), with an event (GitHub, built-in schedule), or programmatically with the Oz SDK or CLI.",
+            &localize("oz_description"),
             appearance.ui_font_family(),
             subtitle_font_size,
         )
@@ -215,7 +216,7 @@ impl CloudSetupGuideView {
         let font_size = 16.;
 
         let text = Text::new_inline(
-            "Quick start: Visit oz.warp.dev for a UI-based setup experience.",
+            &localize("oz_quick_start"),
             appearance.ui_font_family(),
             font_size,
         )
@@ -249,7 +250,7 @@ impl CloudSetupGuideView {
         let font_size = 16.;
 
         Text::new(
-            "Manual setup: Create a Slack or Linear integration with the Oz CLI",
+            &localize("oz_manual_setup"),
             appearance.ui_font_family(),
             font_size,
         )
@@ -432,7 +433,7 @@ impl CloudSetupGuideView {
             .with_child(Self::render_step_number(1, appearance))
             .with_child(
                 Text::new(
-                    "Create an environment",
+                    &localize("create_environment"),
                     appearance.ui_font_family(),
                     step_title_font_size,
                 )
@@ -444,7 +445,7 @@ impl CloudSetupGuideView {
 
         let description = Container::new(
             Text::new(
-                "First, set up an environment to create an integration.",
+                &localize("first_setup_environment"),
                 appearance.ui_font_family(),
                 step_desc_font_size,
             )
@@ -517,7 +518,7 @@ impl CloudSetupGuideView {
             .with_child(Self::render_step_number(2, appearance))
             .with_child(
                 Text::new(
-                    "Create an integration",
+                    &localize("create_integration"),
                     appearance.ui_font_family(),
                     step_title_font_size,
                 )
