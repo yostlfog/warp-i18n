@@ -29,6 +29,7 @@ use teams_page::{TeamsPageView, TeamsPageViewEvent};
 use warp_core::channel::ChannelState;
 use warp_core::context_flag::ContextFlag;
 use warp_core::features::FeatureFlag;
+use warp_core::i18n::localize;
 use warp_core::send_telemetry_from_ctx;
 use warp_core::settings::ToggleableSetting as _;
 use warp_core::ui::theme::color::internal_colors;
@@ -284,21 +285,30 @@ use crate::util::bindings::custom_tag_to_keystroke;
 impl Display for SettingsSection {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            SettingsSection::BillingAndUsage => write!(f, "Billing and usage"),
-            SettingsSection::Keybindings => write!(f, "Keyboard shortcuts"),
-            SettingsSection::SharedBlocks => write!(f, "Shared blocks"),
-            SettingsSection::MCPServers => write!(f, "MCP Servers"),
-            SettingsSection::Scripting => write!(f, "Scripting"),
-            SettingsSection::WarpDrive => write!(f, "Warp Drive"),
-            SettingsSection::WarpAgent => write!(f, "Warp Agent"),
-            SettingsSection::AgentProfiles => write!(f, "Profiles"),
-            SettingsSection::AgentMCPServers => write!(f, "MCP servers"),
-            SettingsSection::Knowledge => write!(f, "Knowledge"),
-            SettingsSection::ThirdPartyCLIAgents => write!(f, "Third party CLI agents"),
-            SettingsSection::CodeIndexing => write!(f, "Indexing and projects"),
-            SettingsSection::EditorAndCodeReview => write!(f, "Editor and Code Review"),
-            SettingsSection::CloudEnvironments => write!(f, "Environments"),
-            SettingsSection::OzCloudAPIKeys => write!(f, "Oz Cloud API Keys"),
+            SettingsSection::Account => write!(f, "{}", localize("settings.account")),
+            SettingsSection::About => write!(f, "{}", localize("settings.about")),
+            SettingsSection::Appearance => write!(f, "{}", localize("settings.appearance")),
+            SettingsSection::Features => write!(f, "{}", localize("settings.features")),
+            SettingsSection::Privacy => write!(f, "{}", localize("settings.privacy")),
+            SettingsSection::Teams => write!(f, "{}", localize("settings.teams")),
+            SettingsSection::Referrals => write!(f, "{}", localize("settings.referrals")),
+            SettingsSection::Warpify => write!(f, "{}", localize("settings.warpify")),
+            SettingsSection::BillingAndUsage => write!(f, "{}", localize("settings.billing_and_usage")),
+            SettingsSection::Keybindings => write!(f, "{}", localize("settings.keybindings")),
+            SettingsSection::SharedBlocks => write!(f, "{}", localize("settings.shared_blocks")),
+            SettingsSection::MCPServers => write!(f, "{}", localize("settings.mcp_servers")),
+            SettingsSection::Scripting => write!(f, "{}", localize("settings.scripting")),
+            SettingsSection::WarpDrive => write!(f, "{}", localize("settings.warp_drive")),
+            SettingsSection::WarpAgent => write!(f, "{}", localize("settings.warp_agent")),
+            SettingsSection::AgentProfiles => write!(f, "{}", localize("settings.profiles")),
+            SettingsSection::AgentMCPServers => write!(f, "{}", localize("settings.mcp_servers")),
+            SettingsSection::Knowledge => write!(f, "{}", localize("settings.knowledge")),
+            SettingsSection::ThirdPartyCLIAgents => write!(f, "{}", localize("settings.third_party_cli_agents")),
+            SettingsSection::CodeIndexing => write!(f, "{}", localize("settings.indexing_and_projects")),
+            SettingsSection::EditorAndCodeReview => write!(f, "{}", localize("settings.editor_and_code_review")),
+            SettingsSection::CloudEnvironments => write!(f, "{}", localize("settings.environments")),
+            SettingsSection::OzCloudAPIKeys => write!(f, "{}", localize("settings.oz_cloud_api_keys")),
+            // Internal backing-page identifiers use Debug format (not user-visible)
             _ => write!(f, "{self:?}"),
         }
     }
@@ -1255,7 +1265,7 @@ impl SettingsView {
                 ..Default::default()
             };
             let mut editor = EditorView::single_line(options, ctx);
-            editor.set_placeholder_text("Search", ctx);
+            editor.set_placeholder_text(&localize("settings_search_placeholder"), ctx);
             editor
         });
 
@@ -1302,19 +1312,19 @@ impl SettingsView {
         let mut nav_items = vec![
             SettingsNavItem::Page(SettingsSection::Account),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Agents",
+                &localize("settings_nav_agents"),
                 SettingsSection::ai_subpages().to_vec(),
             )),
             SettingsNavItem::Page(SettingsSection::BillingAndUsage),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Code",
+                &localize("settings_nav_code"),
                 vec![
                     SettingsSection::CodeIndexing,
                     SettingsSection::EditorAndCodeReview,
                 ],
             )),
             SettingsNavItem::Umbrella(SettingsUmbrella::new(
-                "Cloud platform",
+                &localize("settings_nav_cloud_platform"),
                 vec![
                     SettingsSection::CloudEnvironments,
                     SettingsSection::OzCloudAPIKeys,
@@ -1634,28 +1644,28 @@ impl SettingsView {
 
         if ContextFlag::CreateNewSession.is_enabled() {
             items.extend(vec![
-                MenuItemFields::new("Split pane right")
+                MenuItemFields::new(&localize("split_pane_right"))
                     .with_on_select_action(SettingsAction::Split(Direction::Right))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_right",
                         ctx,
                     ))
                     .into_item(),
-                MenuItemFields::new("Split pane left")
+                MenuItemFields::new(&localize("split_pane_left"))
                     .with_on_select_action(SettingsAction::Split(Direction::Left))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_left",
                         ctx,
                     ))
                     .into_item(),
-                MenuItemFields::new("Split pane down")
+                MenuItemFields::new(&localize("split_pane_down"))
                     .with_on_select_action(SettingsAction::Split(Direction::Down))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_down",
                         ctx,
                     ))
                     .into_item(),
-                MenuItemFields::new("Split pane up")
+                MenuItemFields::new(&localize("split_pane_up"))
                     .with_on_select_action(SettingsAction::Split(Direction::Up))
                     .with_key_shortcut_label(keybinding_name_to_display_string(
                         "pane_group:add_up",
@@ -1684,7 +1694,7 @@ impl SettingsView {
             );
 
             items.push(
-                MenuItemFields::new("Close pane")
+                MenuItemFields::new(&localize("close_pane"))
                     .with_on_select_action(SettingsAction::Close)
                     .with_key_shortcut_label(
                         custom_tag_to_keystroke(CustomAction::CloseCurrentSession.into())
@@ -2368,7 +2378,7 @@ impl SettingsView {
                 .with_cross_axis_alignment(CrossAxisAlignment::Center)
                     .with_children([
                         Text::new(
-                            "No settings match your search.",
+                            &localize("settings_no_match"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -2376,7 +2386,7 @@ impl SettingsView {
                         .with_color(theme.sub_text_color(theme.background()).into_solid())
                         .finish(),
                         Text::new(
-                            "You may want to try using different keywords or checking for any possible typos.",
+                            &localize("settings_try_different_keywords"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -2795,7 +2805,7 @@ impl BackingView for SettingsView {
         _ctx: &view::HeaderRenderContext<'_>,
         _app: &AppContext,
     ) -> view::HeaderContent {
-        view::HeaderContent::simple("Settings")
+        view::HeaderContent::simple(&localize("settings.title"))
     }
 
     fn set_focus_handle(&mut self, focus_handle: PaneFocusHandle, _ctx: &mut ViewContext<Self>) {
