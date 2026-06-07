@@ -8,7 +8,7 @@ mod locale;
 // The path is relative to CARGO_MANIFEST_DIR (crates/warp_core/).
 rust_i18n::i18n!("../../locales", fallback = "en");
 
-pub use locale::current_locale;
+pub use locale::{current_locale, set_locale, system_locale};
 
 /// Initialize the i18n system. Call this once at app startup.
 pub fn init() {

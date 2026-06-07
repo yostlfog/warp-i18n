@@ -57,6 +57,7 @@ use crate::gpu_state::{GPUState, GPUStateEvent};
 use crate::prompt::editor_modal::OpenSource as PromptEditorOpenSource;
 use crate::server::telemetry::{InputUXChangeOrigin, TelemetryEvent};
 use crate::settings::app_icon::{AppIcon, AppIconSettings};
+use crate::settings::locale::{LocaleSettings, UiLanguage};
 use crate::settings::{
     active_theme_kind, respect_system_theme, AIFontName, AppEditorSettings, CursorBlink,
     CursorBlinkEnabled, CursorDisplayType, EnforceMinimumContrast, FocusPaneOnHover, FontSettings,
@@ -506,6 +507,7 @@ pub enum AppearancePageAction {
     },
     SetInputType(InputBoxType),
     SetAppIcon(AppIcon),
+    SetLanguage(UiLanguage),
     SetCursorType(CursorDisplayType),
     SetWorkspaceDecorationVisibility(WorkspaceDecorationVisibility),
     ToggleWorkspaceDecorationVisibility,
@@ -571,6 +573,7 @@ pub struct AppearanceSettingsPageView {
     app_icon_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     workspace_decorations_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     tab_close_button_position_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
+    language_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     zoom_level_dropdown: ViewHandle<Dropdown<AppearancePageAction>>,
     zoom_reset_button_mouse_state: MouseStateHandle,
     available_families: HashMap<String, (Option<FamilyId>, FontType)>,
@@ -654,6 +657,7 @@ impl TypedActionView for AppearanceSettingsPageView {
             } => self.set_input_mode(*new_mode, *from_binding, ctx),
             SetInputType(input_type) => self.set_input_type(*input_type, ctx),
             SetAppIcon(new_icon) => self.set_app_icon(*new_icon, ctx),
+            SetLanguage(lang) => self.set_language(*lang, ctx),
             SetCursorType(cursor_display_type) => self.set_cursor_type(*cursor_display_type, ctx),
             OpacitySliderDragged(val) => self.set_opacity(*val, false, ctx),
             BlurSliderDragged(val) => self.set_blur(*val, false, ctx),
@@ -1281,6 +1285,29 @@ impl AppearanceSettingsPageView {
         let header_toolbar_inline_editor =
             ctx.add_typed_action_view(HeaderToolbarInlineEditor::new);
 
+        let language_dropdown = ctx.add_typed_action_view(|ctx| {
+            let mut dropdown = Dropdown::new(ctx);
+            let values = vec![
+                UiLanguage::System,
+                UiLanguage::English,
+                UiLanguage::Chinese,
+            ];
+            let current_value = *LocaleSettings::as_ref(ctx).ui_language.value();
+            let selected_index = values
+                .iter()
+                .position(|v| *v == current_value)
+                .unwrap_or(0);
+            dropdown.add_items(
+                values
+                    .into_iter()
+                    .map(|v| DropdownItem::new(v.to_string(), AppearancePageAction::SetLanguage(v)))
+                    .collect(),
+                ctx,
+            );
+            dropdown.set_selected_by_index(selected_index, ctx);
+            dropdown
+        });
+
         AppearanceSettingsPageView {
             page: Self::build_page(ctx),
             window_id: ctx.window_id(),
@@ -1306,6 +1333,7 @@ impl AppearanceSettingsPageView {
                 ctx,
             ),
             tab_close_button_position_dropdown: Self::build_tab_close_button_position_dropdown(ctx),
+            language_dropdown,
             zoom_level_dropdown: Self::build_zoom_level_dropdown(ctx),
             zoom_reset_button_mouse_state: MouseStateHandle::default(),
             available_families: Default::default(),
@@ -1326,13 +1354,23 @@ impl AppearanceSettingsPageView {
     }
 
     fn build_page(ctx: &mut ViewContext<Self>) -> PageType<Self> {
-        let mut categories = vec![Category::new(
+        let mut categories = vec![];
+
+        categories.insert(
+            0,
+            Category::new(
+                Box::leak(localize("language").into_boxed_str()),
+                vec![Box::new(LanguageWidget::default())],
+            ),
+        );
+
+        categories.push(Category::new(
             Box::leak(localize("themes").into_boxed_str()),
             vec![
                 Box::new(CreateCustomThemeWidget::default()),
                 Box::new(ThemeSelectWidget::default()),
             ],
-        )];
+        ));
 
         if AppIconSettings::as_ref(ctx).is_supported_on_current_platform() {
             categories.push(Category::new(
@@ -2333,6 +2371,18 @@ impl AppearanceSettingsPageView {
                 ctx
             );
         });
+    }
+
+    fn set_language(&mut self, lang: UiLanguage, ctx: &mut ViewContext<Self>) {
+        LocaleSettings::handle(ctx).update(ctx, |locale_settings, ctx| {
+            report_if_error!(locale_settings.ui_language.set_value(lang, ctx));
+        });
+        // Apply the locale change immediately
+        let effective_locale = lang.resolve_locale().unwrap_or_else(|| {
+            warp_core::i18n::system_locale()
+        });
+        warp_core::i18n::set_locale(effective_locale);
+        eprintln!("[i18n] Language changed to: {effective_locale}");
     }
 
     fn set_cursor_type(&mut self, new_cursor_type: CursorDisplayType, ctx: &mut ViewContext<Self>) {
@@ -5313,6 +5363,34 @@ impl SettingsPageMeta for AppearanceSettingsPageView {
 
     fn clear_highlighted_widget(&mut self) {
         self.page.clear_highlighted_widget();
+    }
+}
+
+#[derive(Default)]
+struct LanguageWidget {}
+
+impl SettingsWidget for LanguageWidget {
+    type View = AppearanceSettingsPageView;
+
+    fn search_terms(&self) -> &str {
+        "language locale chinese english 中文 英文 语言"
+    }
+
+    fn render(
+        &self,
+        view: &Self::View,
+        appearance: &Appearance,
+        app: &AppContext,
+    ) -> Box<dyn Element> {
+        render_dropdown_item(
+            appearance,
+            &localize("language"),
+            None,
+            None,
+            LocalOnlyIconState::Hidden,
+            None,
+            &view.language_dropdown,
+        )
     }
 }
 
