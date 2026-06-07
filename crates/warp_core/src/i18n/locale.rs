@@ -37,7 +37,8 @@ fn detect_macos_locale() -> String {
     let is_language_code_supported = locale.respondsToSelector(sel!(languageCode));
     if is_language_code_supported {
         let lang = locale.languageCode().to_string();
-        if lang == "zh" {
+        eprintln!("[i18n] Detected system language code: '{lang}'");
+        if lang == "zh" || lang.starts_with("zh") {
             "zh-CN".to_string()
         } else {
             "en".to_string()
