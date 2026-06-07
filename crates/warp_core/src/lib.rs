@@ -7,6 +7,7 @@ pub mod context_flag;
 pub mod errors;
 pub mod execution_mode;
 pub mod features;
+pub mod i18n;
 pub mod interval_timer;
 #[cfg(target_os = "macos")]
 pub mod macos;
