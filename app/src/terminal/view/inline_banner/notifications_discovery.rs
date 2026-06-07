@@ -72,17 +72,17 @@ pub fn render_inline_notifications_discovery_banner(
         variant: InlineBannerTextButtonVariant::Secondary,
     };
 
-    let (title, buttons) = match notifications_mode {
+    let (title, buttons): (String, Vec<_>) = match notifications_mode {
         NotificationsMode::Dismissed => (
-            &localize("notifications_disabled"),
+            localize("notifications_disabled"),
             vec![],
         ),
         NotificationsMode::Disabled => (
-            &localize("notifications_turned_off"),
+            localize("notifications_turned_off"),
             vec![],
         ),
         NotificationsMode::Unset => (
-            trigger.discovery_banner_copy(),
+            trigger.discovery_banner_copy().to_string(),
             vec![
                 learn_more_button,
                 InlineBannerTextButton {
@@ -106,20 +106,20 @@ pub fn render_inline_notifications_discovery_banner(
             let (title, docs_button) = match request_outcome {
                 Some(request_outcome) => match request_outcome {
                     RequestPermissionsOutcome::Accepted => (
-                        &localize("notifications_success"),
+                        localize("notifications_success"),
                         learn_more_button,
                     ),
                     RequestPermissionsOutcome::PermissionsDenied => (
-                        &localize("notifications_denied"),
+                        localize("notifications_denied"),
                         troubleshoot_button,
                     ),
                     RequestPermissionsOutcome::OtherError { .. } => (
-                        &localize("notifications_error"),
+                        localize("notifications_error"),
                         troubleshoot_button,
                     ),
                 },
                 None => (
-                    &localize("notifications_allow_prompt"),
+                    localize("notifications_allow_prompt"),
                     learn_more_button,
                 ),
             };
@@ -157,7 +157,7 @@ pub fn render_inline_notifications_discovery_banner(
         InlineBannerStyle::CallToAction,
         appearance,
         InlineBannerContent {
-            title: title.to_owned(),
+            title,
             buttons,
             close_button: Some(close_button),
             ..Default::default()
