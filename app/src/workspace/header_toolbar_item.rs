@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 use settings::Setting as _;
+use warp_core::i18n::localize;
 use warpui::{AppContext, SingletonEntity};
 
 use crate::auth::AuthStateProvider;
@@ -34,13 +35,13 @@ pub enum HeaderToolbarItemKind {
 }
 
 impl HeaderToolbarItemKind {
-    pub fn display_label(&self) -> &'static str {
+    pub fn display_label(&self) -> String {
         match self {
-            Self::TabsPanel => "Tabs Panel",
-            Self::ToolsPanel => "Tools Panel",
-            Self::AgentManagement => "Agent Management",
-            Self::CodeReview => "Code Review",
-            Self::NotificationsMailbox => "Notifications",
+            Self::TabsPanel => localize("tabs_panel"),
+            Self::ToolsPanel => localize("tools_panel"),
+            Self::AgentManagement => localize("agent_management"),
+            Self::CodeReview => localize("code_review"),
+            Self::NotificationsMailbox => localize("notifications"),
         }
     }
 
