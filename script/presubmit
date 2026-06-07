@@ -64,4 +64,8 @@ echo "Running doc tests..."
 cargo test --doc
 echo "Tests succeeded..."
 
+echo "Running i18n coverage check..."
+./script/check_i18n_coverage.sh || exit 1
+echo "i18n coverage check succeeded..."
+
 echo "Congrats! All presubmits checks passed."
