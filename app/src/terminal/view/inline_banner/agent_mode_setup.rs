@@ -91,7 +91,7 @@ pub fn render_agent_mode_setup_banner(
                 color_override: Some(appearance.theme().active_ui_text_color().into_solid()),
             }),
             content: Some(vec![Text::new(
-                &speedbump_text(),
+                speedbump_text(),
                 appearance.ui_font_family(),
                 appearance.monospace_font_size() - 2.,
             )

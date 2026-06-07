@@ -68,7 +68,7 @@ pub fn render_aws_cli_not_installed_banner(
     });
 
     let description_text = warpui::elements::Text::new(
-        &localize("aws_cli_required"),
+        localize("aws_cli_required"),
         appearance.ui_font_family(),
         appearance.monospace_font_size() - 2.,
     )

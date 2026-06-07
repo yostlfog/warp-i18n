@@ -1480,7 +1480,7 @@ impl SettingsWidget for AppAnalyticsWidget {
                 .finish()
         } else {
             render_body_item_label::<PrivacyPageAction>(
-                TELEMETRY_TITLE.into(),
+                localize("help_improve_warp").into(),
                 None,
                 None,
                 LocalOnlyIconState::Hidden,

@@ -4096,7 +4096,7 @@ impl FeaturesPageView {
                     Shrinkable::new(
                         2.,
                         Align::new(
-                            Text::new_inline(&localize("keybinding"), appearance.ui_font_family(), 13.)
+                            Text::new_inline(localize("keybinding"), appearance.ui_font_family(), 13.)
                                 .with_color(appearance.theme().active_ui_text_color().into())
                                 .finish(),
                         )
@@ -4259,7 +4259,7 @@ impl FeaturesPageView {
                 }
 
                 Container::new(
-                    Text::new_inline(&localize("change_keybinding"), appearance.ui_font_family(), 12.)
+                    Text::new_inline(localize("change_keybinding"), appearance.ui_font_family(), 12.)
                         .with_color(button_color)
                         .finish(),
                 )
@@ -5395,9 +5395,9 @@ impl SettingsWidget for DesktopNotificationsWidget {
                         .finish(),
                     )
                     .with_child(
-                        Text::new_inline(&localize("seconds"), appearance.ui_font_family(), font_size)
+                        Text::new_inline(localize("seconds"), appearance.ui_font_family(), font_size)
                             .with_color(font_color.into())
-                            .finish(),
+                            .finish()
                     )
                     .finish();
 

@@ -2378,7 +2378,7 @@ impl SettingsView {
                 .with_cross_axis_alignment(CrossAxisAlignment::Center)
                     .with_children([
                         Text::new(
-                            &localize("settings_no_match"),
+                            localize("settings_no_match"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )
@@ -2386,7 +2386,7 @@ impl SettingsView {
                         .with_color(theme.sub_text_color(theme.background()).into_solid())
                         .finish(),
                         Text::new(
-                            &localize("settings_try_different_keywords"),
+                            localize("settings_try_different_keywords"),
                             appearance.ui_font_family(),
                             appearance.ui_font_size(),
                         )

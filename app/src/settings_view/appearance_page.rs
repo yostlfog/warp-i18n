@@ -131,9 +131,12 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
     builder: fn(SettingsAction) -> T,
 ) {
     // Add all the toggle settings from the Appearance Page that you want to show up on the Command Palette here.
+    let compact_mode = localize("compact_mode");
+    let themes_sync_os = localize("themes_sync_os");
+    let cursor_blink = localize("cursor_blink");
     let mut toggle_binding_pairs = vec![
         ToggleSettingActionPair::new(
-            localize("compact_mode"),
+            &compact_mode,
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleCompactMode,
             )),
@@ -141,7 +144,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
             flags::COMPACT_MODE_CONTEXT_FLAG,
         ),
         ToggleSettingActionPair::new(
-            localize("themes_sync_os"),
+            &themes_sync_os,
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleRespectSystemTheme,
             )),
@@ -152,7 +155,7 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
 
     toggle_binding_pairs.push(
         ToggleSettingActionPair::new(
-            localize("cursor_blink"),
+            &cursor_blink,
             builder(SettingsAction::AppearancePageToggle(
                 AppearancePageAction::ToggleCursorBlink,
             )),
@@ -388,9 +391,10 @@ pub fn init_actions_from_parent_view<T: Action + Clone>(
         ]);
 
         // Add a toggle alias for "Zen mode".
+        let zen_mode = localize("zen_mode");
         toggle_binding_pairs.push(
             ToggleSettingActionPair::new(
-                localize("zen_mode"),
+                &zen_mode,
                 builder(SettingsAction::AppearancePageToggle(
                     AppearancePageAction::ToggleWorkspaceDecorationVisibility,
                 )),

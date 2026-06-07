@@ -106,9 +106,9 @@ impl View for RewindConfirmationDialog {
         let rewind_button_label = Flex::row()
             .with_cross_axis_alignment(CrossAxisAlignment::Center)
             .with_child(
-                Text::new_inline(&localize("rewind"), appearance.ui_font_family(), 14.)
+                Text::new_inline(localize("rewind"), appearance.ui_font_family(), 14.)
                     .with_color(text_color)
-                    .finish(),
+                    .finish()
             )
             .with_child(
                 Container::new(
@@ -160,7 +160,7 @@ impl View for RewindConfirmationDialog {
                 } else {
                     cancel_text_color
                 };
-                Text::new_inline(&localize("cancel"), appearance.ui_font_family(), 14.)
+                Text::new_inline(localize("cancel"), appearance.ui_font_family(), 14.)
                     .with_color(color.into_solid())
                     .finish()
             })
@@ -187,12 +187,12 @@ impl View for RewindConfirmationDialog {
             )
             .with_child(
                 Text::new_inline(
-                    &localize("rewind_info"),
+                    localize("rewind_info"),
                     appearance.ui_font_family(),
                     12.,
                 )
                 .with_color(info_color.into_solid())
-                .finish(),
+                .finish()
             )
             .finish();
 

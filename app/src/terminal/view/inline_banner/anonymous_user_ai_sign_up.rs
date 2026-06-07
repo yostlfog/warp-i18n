@@ -20,6 +20,10 @@ fn title() -> String {
     localize("login_for_ai")
 }
 
+fn content() -> String {
+    localize("ai_login_banner_content")
+}
+
 fn sign_up_button_text() -> String {
     localize("sign_up")
 }
@@ -53,11 +57,14 @@ impl AnonymousUserAISignUpBannerState {
     }
 
     pub fn render(&self, appearance: &Appearance) -> Box<dyn Element> {
+        let title = title();
+        let content = content();
+        let button_text = sign_up_button_text();
         render_three_column_inline_banner(
             appearance,
-            &title(),
-            CONTENT,
-            &sign_up_button_text(),
+            &title,
+            &content,
+            &button_text,
             self.sign_up_button_mouse_state.clone(),
             self.close_button_mouse_state.clone(),
         )

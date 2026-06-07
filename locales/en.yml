@@ -1,4 +1,5 @@
 # English translations (fallback)
+ai_login_banner_content: "AI features are unavailable for logged-out users. Create an account to use AI."
 settings:
   title: "Settings"
   about: "About"

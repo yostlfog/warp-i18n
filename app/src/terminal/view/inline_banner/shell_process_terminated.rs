@@ -23,7 +23,7 @@ pub fn render_shell_process_terminated_banner(
                     color_override: Some(appearance.theme().foreground().into_solid()),
                 }),
                 content: Some(vec![Text::new(
-                    &localize("shell_init_output"),
+                    localize("shell_init_output"),
                     appearance.ui_font_family(),
                     appearance.ui_font_size(),
                 )]),

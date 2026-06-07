@@ -147,7 +147,7 @@ impl CloudSetupGuideView {
         let mut header_container = Flex::column().with_spacing(8.);
 
         let title = Text::new(
-            &localize("getting_started_oz"),
+            localize("getting_started_oz"),
             appearance.ui_font_family(),
             title_font_size,
         )
@@ -157,7 +157,7 @@ impl CloudSetupGuideView {
         header_container.add_child(title);
 
         let subtitle = Text::new(
-            &localize("oz_description"),
+            localize("oz_description"),
             appearance.ui_font_family(),
             subtitle_font_size,
         )
@@ -216,7 +216,7 @@ impl CloudSetupGuideView {
         let font_size = 16.;
 
         let text = Text::new_inline(
-            &localize("oz_quick_start"),
+            localize("oz_quick_start"),
             appearance.ui_font_family(),
             font_size,
         )
@@ -250,7 +250,7 @@ impl CloudSetupGuideView {
         let font_size = 16.;
 
         Text::new(
-            &localize("oz_manual_setup"),
+            localize("oz_manual_setup"),
             appearance.ui_font_family(),
             font_size,
         )
@@ -433,7 +433,7 @@ impl CloudSetupGuideView {
             .with_child(Self::render_step_number(1, appearance))
             .with_child(
                 Text::new(
-                    &localize("create_environment"),
+                    localize("create_environment"),
                     appearance.ui_font_family(),
                     step_title_font_size,
                 )
@@ -445,7 +445,7 @@ impl CloudSetupGuideView {
 
         let description = Container::new(
             Text::new(
-                &localize("first_setup_environment"),
+                localize("first_setup_environment"),
                 appearance.ui_font_family(),
                 step_desc_font_size,
             )
@@ -518,7 +518,7 @@ impl CloudSetupGuideView {
             .with_child(Self::render_step_number(2, appearance))
             .with_child(
                 Text::new(
-                    &localize("create_integration"),
+                    localize("create_integration"),
                     appearance.ui_font_family(),
                     step_title_font_size,
                 )

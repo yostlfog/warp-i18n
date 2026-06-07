@@ -92,7 +92,7 @@ impl CodexModal {
         // Magenta/pink color for the badge
         let magenta: ColorU = theme.terminal_colors().normal.magenta.into();
         Container::new(
-            Text::new(&localize("new_badge"), appearance.ui_font_family(), 12.)
+            Text::new(localize("new_badge"), appearance.ui_font_family(), 12.)
                 .with_color(magenta)
                 .finish(),
         )
@@ -112,7 +112,7 @@ impl CodexModal {
 
         // Title
         let title = FormattedTextElement::from_str(
-            &localize("use_codex"),
+            localize("use_codex"),
             appearance.ui_font_family(),
             24.,
         )
@@ -125,7 +125,7 @@ impl CodexModal {
 
         // Description - first paragraph
         let description_1 = FormattedTextElement::from_str(
-            &localize("codex_description"),
+            localize("codex_description"),
             appearance.ui_font_family(),
             14.,
         )
