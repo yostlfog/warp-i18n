@@ -7,32 +7,44 @@ set -euo pipefail
 echo "=== i18n Coverage Check ==="
 
 # 从代码中提取所有 localize("...") 调用的 key
-CODE_KEYS=$(grep -rhoP 'localize\("([^"]+)"\)' --include='*.rs' crates/ app/ \
+CODE_KEYS=$(grep -rhoE 'localize\("[^"]+"\)' --include='*.rs' crates/ app/ \
     | sed 's/localize("//;s/")//' \
     | sort -u)
 
-# 从 YAML 文件中提取所有 key（简单的二级 key 提取）
-# 匹配 "  key:" 格式（两个空格缩进的顶层 key）
-EN_KEYS=$(grep -hoP '^\s{2}\w[\w_]*:' locales/en.yml \
-    | sed 's/^\s*//;s/:$//' \
-    | sort -u)
+# 从 YAML 文件中提取所有 key（支持嵌套）
+# 使用 python3 解析 YAML 并展平为 dot notation
+EN_KEYS=$(python3 -c "
+import yaml, sys
 
-# 同时提取一级 key（如 "settings:" 下的子 key）
-# 匹配 "    key:" 格式（四个空格缩进的二级 key）
-EN_KEYS_NESTED=$(grep -hoP '^\s{4}\w[\w_]*:' locales/en.yml \
-    | sed 's/^\s*//;s/:$//' \
-    | sort -u)
+def flatten(d, prefix=''):
+    keys = []
+    for k, v in d.items():
+        full = f'{prefix}.{k}' if prefix else k
+        if isinstance(v, dict):
+            keys.extend(flatten(v, full))
+        else:
+            keys.append(full)
+    return keys
 
-# 合并所有 YAML key
-ALL_YAML_KEYS=$(echo -e "$EN_KEYS\n$EN_KEYS_NESTED" | sort -u)
+with open('locales/en.yml') as f:
+    data = yaml.safe_load(f)
+for key in sorted(flatten(data)):
+    print(key)
+" 2>/dev/null)
 
-# 检查代码中有但 YAML 中没有的 key
+if [ -z "$EN_KEYS" ]; then
+    echo "ERROR: Could not parse locales/en.yml"
+    exit 1
+fi
+
+# 检查代码中有但 YAML 中没有的 key（排除测试 key）
 MISSING=0
 while IFS= read -r key; do
-    # 跳过嵌套 key（如 settings.title 需要匹配 settings.title）
-    base_key=$(echo "$key" | cut -d. -f1)
-    if ! echo "$ALL_YAML_KEYS" | grep -qx "$key" && \
-       ! echo "$ALL_YAML_KEYS" | grep -qx "$base_key"; then
+    # 跳过测试用的 key
+    if echo "$key" | grep -q "test"; then
+        continue
+    fi
+    if ! echo "$EN_KEYS" | grep -qx "$key"; then
         echo "  MISSING in YAML: $key"
         MISSING=$((MISSING + 1))
     fi

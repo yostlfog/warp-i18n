@@ -1,6 +1,7 @@
 # English translations (fallback)
 settings:
   title: "Settings"
+  about: "About"
   account: "Account"
   appearance: "Appearance"
   features: "Features"
@@ -19,6 +20,9 @@ settings:
   editor_and_code_review: "Editor and Code Review"
   environments: "Environments"
   oz_cloud_api_keys: "Oz Cloud API Keys"
+  referrals: "Referrals"
+  teams: "Teams"
+  warpify: "Warpify"
 
 settings_search_placeholder: "Search"
 settings_nav_agents: "Agents"

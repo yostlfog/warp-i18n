@@ -1,6 +1,7 @@
 # 简体中文翻译
 settings:
   title: "设置"
+  about: "关于"
   account: "账户"
   appearance: "外观"
   features: "功能"
@@ -19,6 +20,9 @@ settings:
   editor_and_code_review: "编辑器与代码审查"
   environments: "环境"
   oz_cloud_api_keys: "Oz 云 API 密钥"
+  referrals: "推荐"
+  teams: "团队"
+  warpify: "Warpify"
 
 settings_search_placeholder: "搜索"
 settings_nav_agents: "智能体"
