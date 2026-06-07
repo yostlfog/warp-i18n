@@ -11,6 +11,12 @@ pub fn current_locale() -> &'static str {
     CURRENT_LOCALE.get().map(|s| s.as_str()).unwrap_or("en")
 }
 
+/// Detect system locale and return a rust-i18n compatible locale string.
+///
+/// Currently only maps Chinese (zh) to "zh-CN"; all other locales fall back to "en".
+/// This is intentional scope-limiting for the initial Chinese localization effort.
+/// To support additional languages, extend the mapping here and add corresponding
+/// locale YAML files in the `locales/` directory.
 fn detect_system_locale() -> String {
     #[cfg(target_os = "macos")]
     {

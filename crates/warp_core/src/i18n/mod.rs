@@ -1,5 +1,8 @@
 mod locale;
 
+// NOTE: rust-i18n embeds locale files at compile time via include_str!, so it works
+// on WASM targets. If future rust-i18n versions introduce WASM-incompatible code paths,
+// gate this module behind cfg(not(target_family = "wasm")) and add a no-op fallback.
 use rust_i18n::t;
 
 rust_i18n::setup! {
@@ -27,6 +30,7 @@ pub fn localize(key: &str) -> String {
             }
             #[cfg(not(debug_assertions))]
             {
+                log::warn!("[i18n] Missing translation for key: {key} (locale: {locale})");
                 key.to_string()
             }
         } else {
