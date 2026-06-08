@@ -1,112 +1,130 @@
-<a href="https://www.warp.dev">
-    <img width="1024" alt="Warp Agentic Development Environment product preview" src="https://github.com/user-attachments/assets/9976b2da-2edd-4604-a36c-8fd53719c6d4" />
-</a>
-&nbsp;
-<p align="center">
-  <a href="https://www.warp.dev"><img height="20" alt="Built with Warp" src="https://raw.githubusercontent.com/warpdotdev/brand-assets/main/Github/Built-With-Warp-Export@2x.png" /></a>
-  &nbsp;
-  <a href="https://oz.warp.dev"><img height="20" alt="Powered by Oz" src="https://raw.githubusercontent.com/warpdotdev/brand-assets/main/Github/Powered-By-Oz-Export@2x.png" /></a>
-</p>
+# Warp (中文本地化版本)
 
-<p align="center">
-  <a href="https://www.warp.dev">Website</a>
-  ·
-  <a href="https://www.warp.dev/code">Code</a>
-  ·
-  <a href="https://www.warp.dev/agents">Agents</a>
-  ·
-  <a href="https://www.warp.dev/terminal">Terminal</a>
-  ·
-  <a href="https://www.warp.dev/drive">Drive</a>
-  ·
-  <a href="https://docs.warp.dev">Docs</a>
-  ·
-  <a href="https://www.warp.dev/blog/how-warp-works">How Warp Works</a>
-</p>
+基于 [Warp](https://www.warp.dev) 终端模拟器的简体中文本地化分支。
 
-> [!NOTE]
-> OpenAI is the founding sponsor of the new, open-source Warp repository, and the new agentic management workflows are powered by GPT models.
+Warp 是一款基于 Rust 开发的跨平台终端模拟器和智能开发环境，具备 GPU 渲染 UI、内置 AI 智能体、云同步（Warp Drive）和 MCP 协议支持等功能。
 
-<h1></h1>
+## 本地化功能
 
-## About
+本分支在 Warp 原版基础上添加了完整的简体中文 UI 支持：
 
-[Warp](https://www.warp.dev) is an agentic development environment, born out of the terminal. Use Warp's built-in coding agent, or bring your own CLI agent (Claude Code, Codex, Gemini CLI, and others).
+- **自动检测系统语言** — 根据 macOS 系统语言自动切换中/英文 UI
+- **手动切换语言** — 在 Settings → Appearance 顶部的 Language 下拉菜单中可手动选择
+- **265+ 个翻译字符串** — 覆盖设置界面、内联横幅、AI 助手、工作区等所有用户可见 UI
+- **运行时切换** — 修改语言设置后立即生效，无需重启
 
-## Installation
+### 支持的语言
 
-You can [download Warp](https://www.warp.dev/download) and [read our docs](https://docs.warp.dev/) for platform-specific instructions.
+| 选项 | 说明 |
+|------|------|
+| System | 跟随 macOS 系统语言自动选择 |
+| English | 强制使用英文 |
+| 简体中文 | 强制使用中文 |
 
-## Warp Contributions Overview Dashboard
+## 构建与运行
 
-Explore [build.warp.dev](https://build.warp.dev) to:
-- Watch thousands of Oz agents triage issues, write specs, implement changes, and review PRs
-- View top contributors and in-flight features
-- Track your own issues with GitHub sign-in
-- Click into active agent sessions in a web-compiled Warp terminal
+### 环境要求
 
-## Oz for OSS
+- macOS（已测试）
+- Rust 1.92.0（通过 `rust-toolchain.toml` 自动安装）
+- Xcode Command Line Tools + Metal Toolchain
+- Homebrew（用于安装依赖）
 
-Maintaining a popular open-source project? [Apply for Oz credits](https://tally.so/r/LZWxqG) to explore [Oz for OSS](https://github.com/warpdotdev/oz-for-oss).
-
-Oz for OSS is our partner program for bringing the same agentic open-source management workflows used in this repository to select partner repositories. We work directly with maintainers to implement workflows for issue triage, PR review, community management, and contributor coordination in a way that fits each project.
-
-## Licensing
-
-Warp's UI framework (the `warpui_core` and `warpui` crates) are licensed under the [MIT license](LICENSE-MIT).
-
-The rest of the code in this repository is licensed under the [AGPL v3](LICENSE-AGPL).
-
-## Open Source & Contributing
-
-Warp's client codebase is open source and lives in this repository. We welcome community contributions and have designed a lightweight workflow to help new contributors get started. For the full contribution flow, read our [CONTRIBUTING.md](CONTRIBUTING.md) guide.
-
-> [!TIP]
-> **Chat with contributors and the Warp team** in the [`#oss-contributors`](https://warpcommunity.slack.com/archives/C0B0LM8N4DB) Slack channel — a good place for ad-hoc questions, design discussion, and pairing with maintainers. New here? [Join the Warp Slack community](https://go.warp.dev/join-preview) first, then jump into `#oss-contributors`.
-
-### Issue to PR
-
-Before filing, [search existing issues](https://github.com/warpdotdev/warp/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc) for your bug or feature request. If nothing exists, [file an issue](https://github.com/warpdotdev/warp/issues/new/choose) using our templates. Security vulnerabilities should be reported privately as described in [CONTRIBUTING.md](CONTRIBUTING.md#reporting-security-issues).
-
-Once filed, a Warp maintainer reviews the issue and may apply a readiness label: [`ready-to-spec`](https://github.com/warpdotdev/warp/issues?q=is%3Aissue+is%3Aopen+label%3Aready-to-spec) signals the design is open for contributors to spec out, and [`ready-to-implement`](https://github.com/warpdotdev/warp/issues?q=is%3Aissue+is%3Aopen+label%3Aready-to-implement) signals the design is settled and code PRs are welcome. Anyone can pick up a labeled issue — mention **@oss-maintainers** on an issue if you'd like it considered for a readiness label.
-
-### Building the Repo Locally
-
-To build and run Warp from source:
+### 快速开始
 
 ```bash
-./script/bootstrap   # platform-specific setup
-./script/run         # build and run Warp
-./script/presubmit   # fmt, clippy, and tests
+# 1. 克隆仓库
+git clone <你的仓库地址>
+cd warp-i18n
+
+# 2. 运行 bootstrap 脚本（首次）
+./script/bootstrap
+
+# 3. 构建并运行
+cargo run
+
+# 4. 打包为 macOS .app
+cargo bundle --bin warp-oss -p warp
 ```
 
-See [WARP.md](WARP.md) for the full engineering guide, including coding style, testing, and platform-specific notes.
+### 常用命令
 
-## Joining the Team
+```bash
+cargo run                          # 构建并运行
+cargo check                        # 编译检查
+cargo test -p warp_core i18n       # 运行 i18n 测试
+./script/presubmit                 # 完整 presubmit 检查
+./script/check_i18n_coverage.sh    # 检查翻译覆盖率
+cargo bundle --bin warp-oss -p warp  # 打包 macOS 应用
+```
 
-Interested in joining the team? See our [open roles](https://www.warp.dev/careers).
+### 打包输出
 
-## Support and Questions
+打包完成后，生成的文件位于：
 
-1. See our [docs](https://docs.warp.dev/) for a comprehensive guide to Warp's features.
-2. Join our [Slack Community](https://go.warp.dev/join-preview) to connect with other users and get help from the Warp team — contributors hang out in [`#oss-contributors`](https://warpcommunity.slack.com/archives/C0B0LM8N4DB).
-3. Try our [Preview build](https://www.warp.dev/download-preview) to test the latest experimental features.
-4. Mention **@oss-maintainers** on any issue to escalate to the team — for example, if you encounter problems with the automated agents.
+- **App**: `target/debug/bundle/osx/WarpOss.app`
+- **DMG**: `target/debug/bundle/dmg/WarpOss.dmg`
 
-## Code of Conduct
+## 项目结构
 
-We ask everyone to be respectful and empathetic. Warp follows the [Code of Conduct](CODE_OF_CONDUCT.md). To report violations, email warp-coc at warp.dev.
+```
+warp-i18n/
+├── app/                    # 主应用二进制
+├── crates/                 # 72 个 workspace crate
+│   ├── warp_core/          # 核心工具库（含 i18n 模块）
+│   │   └── src/i18n/       # 国际化基础设施
+│   ├── warpui_core/        # UI 框架核心
+│   ├── warpui/             # UI 框架渲染
+│   ├── ai/                 # AI 智能体集成
+│   └── ...
+├── locales/                # 翻译文件
+│   ├── en.yml              # 英文翻译
+│   └── zh-CN.yml           # 简体中文翻译
+├── script/                 # 构建脚本
+│   ├── bootstrap           # 平台初始化
+│   ├── run                 # 构建并运行
+│   ├── presubmit           # presubmit 检查
+│   └── check_i18n_coverage.sh  # 翻译覆盖率检查
+├── WARP.md                 # 工程指南
+└── CLAUDE.md               # Claude Code 指引
+```
 
-## Open Source Dependencies
+## 国际化架构
 
-We'd like to call out a few of the [open source dependencies](https://docs.warp.dev/help/licenses) that have helped Warp to get off the ground:
+### 核心组件
 
-- [Tokio](https://github.com/tokio-rs/tokio)
-- [NuShell](https://github.com/nushell/nushell)
-- [Fig Completion Specs](https://github.com/withfig/autocomplete)
-- [Warp Server Framework](https://github.com/seanmonstar/warp)
-- [Alacritty](https://github.com/alacritty/alacritty)
-- [Hyper HTTP library](https://github.com/hyperium/hyper)
-- [FontKit](https://github.com/servo/font-kit)
-- [Core-foundation](https://github.com/servo/core-foundation-rs)
-- [Smol](https://github.com/smol-rs/smol)
+- **`crates/warp_core/src/i18n/`** — i18n 基础设施
+  - `locale.rs` — 系统语言检测（macOS NSLocale）
+  - `mod.rs` — `localize(key)` 翻译函数，支持运行时切换
+- **`locales/en.yml`** — 英文翻译文件（fallback）
+- **`locales/zh-CN.yml`** — 简体中文翻译文件
+- **`app/src/settings/locale.rs`** — 语言设置项（UiLanguage 枚举）
+
+### 使用方式
+
+```rust
+use warp_core::i18n::localize;
+
+// 获取翻译字符串
+let label = localize("settings.title");
+// 英文系统 → "Settings"
+// 中文系统 → "设置"
+```
+
+### 添加新翻译
+
+1. 在 `locales/en.yml` 添加 key
+2. 在 `locales/zh-CN.yml` 添加对应中文翻译
+3. 代码中使用 `localize("key")` 调用
+
+## 相关资源
+
+- [Warp 官网](https://www.warp.dev)
+- [Warp 文档](https://docs.warp.dev)
+- [原版 Warp 仓库](https://github.com/warpdotdev/warp)
+- [WARP.md 工程指南](WARP.md)
+
+## 许可证
+
+- UI 框架（`warpui_core`、`warpui`）：MIT
+- 其余代码：AGPL-3.0
